@@ -1,0 +1,36 @@
+Material Refreshed
+Copyright 2026 Sasindu Mendis
+
+This repository is a derivative work of "Material Theme for Zed" by Codextor
+(https://github.com/codextor/zed-material-theme), which is licensed under the
+Apache License, Version 2.0 (the original LICENSE file is retained in this
+repository).
+
+It builds on the Material Theme family for Visual Studio Code by Mattia
+Astorino (Equinusocio) and contributors
+(https://github.com/material-theme/vsc-material-theme), whose colour palettes
+and theme design inspired the original project and this refresh. The palette
+values in the generated themes are taken from the published Material Theme
+variants.
+
+Modifications in Material Refreshed (2026):
+- Renamed the theme family to "Material Refreshed" and kept the extension as a
+  separate, standalone project with a distinct extension ID.
+- Regenerated all 12 themes (six families, regular and High Contrast) with
+  subtle surface, border and scrollbar separation and revised colour values.
+- Added full syntax-capture and semantic-token style coverage, a complete
+  terminal palette (normal, bright and dim ANSI colours), diff hunk colours,
+  minimap thumbs, Vim/Helix mode colours, version control and conflict colours,
+  active search match, panel overlays, indent-guide accents and player colours.
+- Fixed accessibility issues in the regular and High Contrast themes,
+  including the Lighter family foreground and syntax colours, comment and line
+  number contrast, focus indicators, and high contrast variants that are
+  measurably higher contrast than their base variants.
+- Updated the theme schema to Zed v0.2.0 and added generator and validation
+  scripts (scripts/generate.py, scripts/validate.py, scripts/color_utils.py).
+- Removed the upstream preview screenshots and logo assets from the
+  repository; no upstream logos or artwork are redistributed.
+
+"Material Theme" and any associated names, logos and artwork belong to their
+respective owners. This project is not affiliated with or endorsed by the
+original authors.
