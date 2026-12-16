@@ -370,18 +370,18 @@ def check_theme(theme: dict, errors: list, stats: dict) -> None:
     border_surface = contrast(st["border"], st["surface.background"])
     border_bg = contrast(st["border"], st["background"])
     if hc:
-        if not 2.0 <= border_surface <= 3.4:
+        if not 1.45 <= border_surface <= 2.15:
             err(f"HC border on surface out of range: {border_surface:.2f}")
-        if not 2.0 <= border_bg <= 3.4:
+        if not 1.45 <= border_bg <= 2.15:
             err(f"HC border on background out of range: {border_bg:.2f}")
-        if contrast(st["border.variant"], st["surface.background"]) < 1.35:
+        if contrast(st["border.variant"], st["surface.background"]) < 1.30:
             err("HC border.variant too faint on surface")
     else:
-        if not 1.32 <= border_surface <= 1.95:
-            err(f"border on surface should be subtle but visible (1.32-1.95): {border_surface:.2f}")
-        if not 1.25 <= border_bg <= 1.95:
-            err(f"border on background should be subtle but visible (1.25-1.95): {border_bg:.2f}")
-        if not 1.08 <= contrast(st["border.variant"], st["surface.background"]) <= 1.75:
+        if not 1.10 <= border_surface <= 1.28:
+            err(f"border on surface should be barely-there (1.10-1.28): {border_surface:.2f}")
+        if not 1.06 <= border_bg <= 1.25:
+            err(f"border on background should be barely-there (1.06-1.25): {border_bg:.2f}")
+        if not 1.06 <= contrast(st["border.variant"], st["surface.background"]) <= 1.22:
             err("border.variant on surface out of range")
     if st["border.focused"] != st["border.selected"]:
         err("border.focused and border.selected should match the accent")
@@ -398,15 +398,15 @@ def check_theme(theme: dict, errors: list, stats: dict) -> None:
     pane_bg = contrast(pane, editor_bg)
     pane_surface = contrast(pane, st["surface.background"])
     if hc:
-        if not 1.5 <= pane_bg <= 2.9:
+        if not 1.08 <= pane_bg <= 1.7:
             err(f"HC pane_group.border vs editor out of range: {pane_bg:.2f}")
-        if not 1.7 <= pane_surface <= 2.3:
+        if not 1.28 <= pane_surface <= 1.45:
             err(f"HC pane_group.border vs panels out of range: {pane_surface:.2f}")
     else:
-        if not 1.13 <= pane_bg <= 1.36:
-            err(f"pane border should be subtle (1.13-1.36): {pane_bg:.2f}")
-        if not 1.10 <= pane_surface <= 1.36:
-            err(f"pane border vs panels should be subtle (1.10-1.36): {pane_surface:.2f}")
+        if not 1.03 <= pane_bg <= 1.15:
+            err(f"pane border should be barely-there (1.03-1.15): {pane_bg:.2f}")
+        if not 1.03 <= pane_surface <= 1.15:
+            err(f"pane border vs panels should be barely-there (1.03-1.15): {pane_surface:.2f}")
 
     # -- Tabs, title/status bar and surfaces -------------------------------------
     tab_sep = contrast(st["tab.active_background"], st["tab.inactive_background"])

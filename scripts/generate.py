@@ -647,30 +647,32 @@ def build_theme(family: dict, hc: bool) -> dict:
 
     if hc:
         border_base = hc_cfg["border"]
-        border = on_every_surface(2.1, border_base)
-        border_variant = on_every_surface(1.45, border_base)
-        border_disabled = on_every_surface(1.20, border_base)
+        border = on_every_surface(1.45, border_base)
+        border_variant = on_every_surface(1.15, border_base)
+        border_disabled = on_every_surface(1.06, border_base)
     else:
-        border = on_every_surface(1.35)
-        border_variant = on_every_surface(1.15)
-        border_disabled = on_every_surface(1.05)
+        # Barely-there borders: just enough definition to frame panes without
+        # competing with the editor content (the original theme had none).
+        border = on_every_surface(1.09)
+        border_variant = on_every_surface(1.04)
+        border_disabled = on_every_surface(1.015)
 
     if dark:
         if hc:
-            pane_border = blend_to_contrast(editor_bg, "#FFFFFF", [surface], 1.9)
+            pane_border = blend_to_contrast(editor_bg, "#FFFFFF", [surface], 1.35)
         elif family.get("dark_panels"):
             # Panels sit just below the editor; use a slightly deeper seam.
-            pane_border = blend_to_contrast(editor_bg, "#000000", [editor_bg, surface], 1.12)
+            pane_border = blend_to_contrast(editor_bg, "#000000", [editor_bg, surface], 1.04)
         else:
             try:
-                # A dark seam between the (slightly lighter) panels and editor.
-                pane_border = blend_to_contrast(editor_bg, "#000000", [editor_bg], 1.16)
+                # A faint dark seam between the (slightly lighter) panels and editor.
+                pane_border = blend_to_contrast(editor_bg, "#000000", [editor_bg], 1.055)
             except ValueError:
                 # Very dark backgrounds (Ocean) cannot be darkened enough;
-                # use a subtle lighter seam instead.
-                pane_border = blend_to_contrast(editor_bg, fg, [editor_bg], 1.18)
+                # use a faint lighter seam instead.
+                pane_border = blend_to_contrast(editor_bg, fg, [surface], 1.04)
     else:
-        pane_border = blend_to_contrast(surface, "#000000", [surface], 1.9 if hc else 1.18)
+        pane_border = blend_to_contrast(surface, "#000000", [surface], 1.35 if hc else 1.05)
 
     # -- Search highlights -----------------------------------------------------
     # Keep syntax readable on top of the highlight, and make the active match
