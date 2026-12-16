@@ -1,6 +1,6 @@
 id = "material-refreshed-theme"
 name = "Material Refreshed"
-version = "0.1.0"
+version = "0.1.1"
 schema_version = 1
 authors = ["Sasindu Mendis", "Codextor"]
 description = "An accessible, up-to-date take on Material Theme for Zed"
