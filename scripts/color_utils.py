@@ -91,7 +91,7 @@ def blend_to_contrast(
 
     The blend is with opaque ``bgs``; the returned color keeps ``start``'s hue
     as much as possible. If ``start`` already passes it is returned unchanged
-    (normalised to upper-case hex).
+    (normalized to upper-case hex).
     """
     if best_contrast(start, bgs) >= target:
         return to_hex(parse(start))

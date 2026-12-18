@@ -5,9 +5,9 @@ Checks, per theme:
   * Zed theme v0.2.0 + current ThemeStyleContent/Vim/diff/minimap keys present
   * every documented Zed syntax capture, semantic-token style and commonly
     used grammar sub-capture has a style
-  * colour syntax, opaque surfaces, no forgotten keys
+  * color syntax, opaque surfaces, no forgotten keys
   * WCAG 2.x contrast targets for text, muted text, line numbers, comments,
-    syntax, status colours, terminal colours and UI borders / focus rings
+    syntax, status colors, terminal colors and UI borders / focus rings
   * state separation (hover vs idle, active vs inactive tab, scrollbar
     thumb states, search match vs active match, ...)
   * High Contrast variants really are higher contrast than their base variant
@@ -211,7 +211,7 @@ def check_theme(theme: dict, errors: list, stats: dict) -> None:
     if extra:
         err(f"unknown style keys: {sorted(extra)}")
 
-    # -- Colours ------------------------------------------------------------
+    # -- Colors ------------------------------------------------------------
     for key in COLOR_KEYS:
         if key not in st:
             continue
@@ -232,7 +232,7 @@ def check_theme(theme: dict, errors: list, stats: dict) -> None:
 
     players = st.get("players")
     if not isinstance(players, list) or len(players) < 2:
-        err("players must contain at least two player colours")
+        err("players must contain at least two player colors")
     else:
         for i, p in enumerate(players):
             if not isinstance(p, dict):
@@ -516,34 +516,34 @@ def check_theme(theme: dict, errors: list, stats: dict) -> None:
             if ratio < syntax_target:
                 err(f"syntax.{capture}: contrast {ratio:.2f} < {syntax_target:.2f}")
 
-    # Semantic sanity: a handful of colours expected to differ from each other
+    # Semantic sanity: a handful of colors expected to differ from each other
     def syn(capture: str) -> str | None:
         entry = syntax.get(capture)
         return entry.get("color") if isinstance(entry, dict) else None
 
     if syn("keyword") in (syn("variable"), syn("string"), None):
-        err("keyword must be coloured differently from variables and strings")
+        err("keyword must be colored differently from variables and strings")
     if syn("type") in (syn("variable"), syn("function"), None):
-        err("type must be coloured differently from variables and functions")
+        err("type must be colored differently from variables and functions")
     if syn("function") in (syn("variable"), None):
-        err("function must be coloured differently from variables")
+        err("function must be colored differently from variables")
     if syn("property") in (syn("variable"), syn("type"), None):
-        err("property must be coloured differently from variables and types")
+        err("property must be colored differently from variables and types")
     if syn("operator") in (syn("variable"), None):
-        err("operator must be coloured differently from variables")
+        err("operator must be colored differently from variables")
     if syn("boolean") == syn("number"):
-        err("boolean and number should use distinct colours")
+        err("boolean and number should use distinct colors")
     if syn("string.escape") == syn("string"):
         err("string.escape should differ from string")
     if syn("comment") != syn("comment.doc"):
         pass  # allowed, but they are expected to match in Material
 
-    # -- Status colours ----------------------------------------------------------------
+    # -- Status colors ----------------------------------------------------------------
     status_target = 5.5 if hc else 4.5
     for base in STATUS_BASES:
-        colour = st[base]
+        color = st[base]
         for bg in surfaces:
-            ratio = contrast(colour, bg)
+            ratio = contrast(color, bg)
             if ratio < status_target:
                 err(f"status {base} on {bg}: contrast {ratio:.2f} < {status_target:.2f}")
         bg_alpha = alpha_of(st[f"{base}.background"])
@@ -564,8 +564,8 @@ def check_theme(theme: dict, errors: list, stats: dict) -> None:
         bright = st[f"terminal.ansi.bright_{ansi}"]
         dim = st[f"terminal.ansi.dim_{ansi}"]
         floor = 4.0 if hc else 3.0
-        for label, colour in (("", normal), ("bright_", bright)):
-            ratio = contrast(colour, term_bg)
+        for label, color in (("", normal), ("bright_", bright)):
+            ratio = contrast(color, term_bg)
             if ratio < floor:
                 err(f"terminal.ansi.{label}{ansi} contrast {ratio:.2f} < {floor:.2f}")
         if bright == normal:
@@ -597,12 +597,12 @@ def check_theme(theme: dict, errors: list, stats: dict) -> None:
         if not lo <= a <= hi:
             err(f"{key} alpha {a:.2f} outside {lo}..{hi}")
 
-    # -- Vim colours ------------------------------------------------------------------------
+    # -- Vim colors ------------------------------------------------------------------------
     for mode in ("normal", "insert", "replace"):
         bg = st[f"vim.{mode}.background"]
         fg = st[f"vim.{mode}.foreground"]
         if alpha_of(bg) < 0.8:
-            err(f"vim.{mode}.background should be an opaque cursor colour")
+            err(f"vim.{mode}.background should be an opaque cursor color")
         ratio = contrast(fg, bg)
         if ratio < 4.5:
             err(f"vim.{mode} cursor text contrast {ratio:.2f} < 4.50")
@@ -706,7 +706,7 @@ def main() -> int:
         for message in errors:
             print(f"  - {message}")
         return 1
-    print(f"\nOK: {len(themes)} themes, {len(COLOR_KEYS)} colour keys + syntax / accents / players")
+    print(f"\nOK: {len(themes)} themes, {len(COLOR_KEYS)} color keys + syntax / accents / players")
     return 0
 
 

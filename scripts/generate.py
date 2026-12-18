@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 """Generate themes/material-refreshed.json for the Material Refreshed theme.
 
-The file contains 12 themes: six Material colour families (Default, Darker,
+The file contains 12 themes: six Material color families (Default, Darker,
 Deepforest, Lighter, Ocean, Palenight), each in a regular and a High Contrast
-flavour. Material Refreshed is based on the original Material Theme for VS Code
+flavor. Material Refreshed is based on the original Material Theme for VS Code
 via Codextor's Material Theme port for Zed.
 
 Design goals:
   * Faithful Material Theme syntax highlighting. The original VS Code theme
-    colours variables, functions, types, properties, tags, keywords, ...
+    colors variables, functions, types, properties, tags, keywords, ...
     differently; Zed falls back to plain editor foreground for any capture a
     theme does not define. Every documented Zed capture (plus the sub-captures
     and semantic-token aliases used by Zed's built-in languages) is mapped here.
   * Real pane separation. Surfaces (editor, panels, tab bar, title/status bar,
     elevated overlays, inputs) get distinct tones and visible borders, focus
-    rings and hover states instead of collapsing into one flat colour.
-  * Accessible contrast. Text, comments, syntax, terminal and status colours
+    rings and hover states instead of collapsing into one flat color.
+  * Accessible contrast. Text, comments, syntax, terminal and status colors
     are checked against WCAG 2.x contrast targets; High Contrast variants are
     actually higher contrast, and the light "Lighter" family gets readable
-    colours instead of pale blue-grey on near-white.
-  * Current Zed theme capabilities: all colour keys from Zed's
+    colors instead of pale blue-gray on near-white.
+  * Current Zed theme capabilities: all color keys from Zed's
     ThemeStyleContent (incl. diff hunks, minimap, Vim/Helix modes, version
     control, panel overlays, search active match), `accents`, `players`, and
     the v0.2.0 theme schema.
@@ -76,7 +76,7 @@ FAMILIES = [
         "line_number": "#465A64",
         "accent": "#80CBC4",
         "palette": DEFAULT_PALETTE,
-        # Panel colour, border and fg from the original High Contrast variant.
+        # Panel color, border and fg from the original High Contrast variant.
         "hc": {"surface": "#192227", "border": "#3B4A51"},
     },
     {
@@ -118,7 +118,7 @@ FAMILIES = [
         "appearance": "light",
         "bg": "#FAFAFA",
         # Upstream uses #90A4AE here (2.48:1 on #FAFAFA). Darkened to
-        # blue-grey 800 so plain text is readable; syntax colours are darkened
+        # blue-gray 800 so plain text is readable; syntax colors are darkened
         # by the same contrast helper below.
         "fg": "#37474F",
         "comment": "#546E7A",
@@ -470,7 +470,7 @@ STYLE_ORDER = [
     "syntax",
 ]
 
-# Status colours: foreground role + how strongly the tinted bg/border are drawn.
+# Status colors: foreground role + how strongly the tinted bg/border are drawn.
 STATUS_ROLES = {
     "conflict": "yellow",
     "created": "green",
@@ -529,7 +529,7 @@ def build_theme(family: dict, hc: bool) -> dict:
     hc_cfg = family["hc"]
     editor_bg = hc_cfg.get("editor_bg", family["bg"]) if hc else family["bg"]
     fg = family["fg"]
-    # Direction used when a colour needs more contrast.
+    # Direction used when a color needs more contrast.
     toward = "#FFFFFF" if dark else "#000000"
     lum = lambda c: sum(parse(c)[:3])  # rough, only used to pick worst surface
 
@@ -537,7 +537,7 @@ def build_theme(family: dict, hc: bool) -> dict:
     # Like the upstream Material Theme, the UI stays close to one flat tone:
     # panels, tabs and bars sit only a few percent away from the editor
     # background. High Contrast variants separate them a little further.
-    # Text/syntax/status colours are contrasted against every surface below,
+    # Text/syntax/status colors are contrasted against every surface below,
     # so contrast *inside* each pane stays accessible even though the surfaces
     # themselves are subtle.
     if dark:
@@ -605,7 +605,7 @@ def build_theme(family: dict, hc: bool) -> dict:
     comment_target = 4.5 if hc else 3.0
     syntax_target = 6.8 if hc else 4.5
 
-    # -- Text & accent colours ----------------------------------------------
+    # -- Text & accent colors ----------------------------------------------
     text_muted = blend_to_contrast(family["muted"], toward, surfaces, text_target)
     text_disabled = mix(text_muted, worst_bg, 0.40)
     text_accent = blend_to_contrast(family["accent"], toward, surfaces, text_target)
@@ -618,7 +618,7 @@ def build_theme(family: dict, hc: bool) -> dict:
     )
     roles["muted"] = text_muted
     for name, value in family["palette"].items():
-        # Dark regular themes keep the upstream colours (they all pass 4.5:1
+        # Dark regular themes keep the upstream colors (they all pass 4.5:1
         # on the editor background already). Light and High Contrast themes are
         # nudged just enough to hit their target.
         if dark and not hc:
@@ -626,7 +626,7 @@ def build_theme(family: dict, hc: bool) -> dict:
         else:
             roles[name] = blend_to_contrast(value, toward, [editor_bg], syntax_target)
 
-    # Status colours need to work on every surface, not just the editor.
+    # Status colors need to work on every surface, not just the editor.
     status_colors = {
         role: blend_to_contrast(roles[role], toward, surfaces, text_target)
         for role in roles
@@ -748,13 +748,13 @@ def build_theme(family: dict, hc: bool) -> dict:
             terminal[f"terminal.ansi.bright_{ansi}"] = mix(role, "#000000", 0.22)
             terminal[f"terminal.ansi.dim_{ansi}"] = mix(role, editor_bg, 0.35)
 
-    # -- Status colours --------------------------------------------------------
+    # -- Status colors --------------------------------------------------------
     status: dict[str, str] = {}
     for name, role in STATUS_ROLES.items():
-        colour = status_colors[role]
-        status[name] = colour
-        status[f"{name}.background"] = alpha(colour, 0.22 if hc else 0.14)
-        status[f"{name}.border"] = alpha(colour, 0.80 if hc else 0.55)
+        color = status_colors[role]
+        status[name] = color
+        status[f"{name}.background"] = alpha(color, 0.22 if hc else 0.14)
+        status[f"{name}.border"] = alpha(color, 0.80 if hc else 0.55)
 
     # -- Assemble style --------------------------------------------------------
     style: dict[str, object] = {
